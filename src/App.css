@@ -1,0 +1,527 @@
+/* ===========================
+   Global box-sizing & root vars
+=========================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #47ff7b;       /* Light grey text for dark theme */
+  --secondary-color: #bef8cd;     /* Medium grey for subtext */
+  --accent-color: #63f195;        /* Soft purple-blue accent */
+  --background: rgb(73, 75, 82);          /* Dark grey background */
+  --card-bg: #2c2f36;              /* Dark card background */
+  --card-bg-light: #929292;        /* Light card background replaced for dark theme */
+  --card-bg-gradient: linear-gradient(135deg, #2c2f36, #1f2227); /* Dark gradient */
+  --border-radius: 12px;
+  --box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  --font-family: 'Inter', 'Avenir', 'Helvetica', 'Arial', sans-serif;
+  --transition-speed: 0.3s;
+  --container-max: 1100px;
+}
+
+/* ===========================
+   Global Styles
+=========================== */
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 14px; /* compact base font size */
+  background: var(--background);
+  color: var(--primary-color);
+  line-height: 1.6;
+  overflow-x: hidden; /* prevent horizontal scroll */
+}
+
+h1, h2, h3 {
+  color: var(--primary-color);
+  margin-bottom: 0.5em;
+  font-weight: 600;
+}
+
+/* Headings scale (compact) */
+h1 { font-size: 1.75rem; line-height: 1.25; }
+h2 { font-size: 1.25rem; line-height: 1.35; }
+h3 { font-size: 1.1rem;  line-height: 1.4; }
+
+/* Layout helpers */
+.container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 16px; }
+.page-section { background: var(--card-bg-light); border-radius: var(--border-radius); box-shadow: var(--box-shadow); padding: 1rem 1.25rem; margin: 1rem 0; }
+
+/* Dashboard specific overrides */
+.dashboard-page .container {
+  max-width: 90vw;
+}
+
+.dashboard-page .page-section {
+  width: 100%;
+}
+
+/* Chart sizing and layout */
+.dashboard-page canvas {
+  max-width: 350px !important;
+  max-height: 250px !important;
+}
+
+/* Charts container - flexible grid layout */
+.dashboard-page .page-section h3 + div {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)) !important;
+  gap: 1rem !important;
+  overflow: visible !important;
+}
+
+/* Individual chart containers */
+.dashboard-page .page-section h3 + div > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  padding: 0.75rem !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-radius: 8px !important;
+  min-width: 380px !important;
+}
+
+/* ===========================
+   App Container
+=========================== */
+.app-bg {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+}
+
+/* Header wrapper (kept minimal since navbar carries the style) */
+.app-header { padding: 0; background: transparent; box-shadow: none; }
+
+/* ===========================
+   Navbar
+=========================== */
+.navbar {
+  width: 100%;
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  box-shadow: var(--box-shadow);
+  border-bottom-left-radius: var(--border-radius);
+  border-bottom-right-radius: var(--border-radius);
+}
+
+.navbar .logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--primary-color);
+  transition: filter 0.3s;
+}
+
+.navbar .logo:hover {
+  filter: drop-shadow(0 0 1.5em rgba(99,102,241,0.4));
+}
+
+.navbar .nav-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.navbar .nav-links a {
+  text-decoration: none;
+  font-weight: 500;
+  color: var(--secondary-color);
+  transition: color var(--transition-speed);
+}
+
+.navbar .nav-links a:hover {
+  color: var(--accent-color);
+}
+
+/* ===========================
+   Survey Main / Container
+=========================== */
+.survey-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1.25rem 0.75rem;
+  width: 100%;
+}
+
+.survey-container {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 0.75rem;
+  width: 100%;
+  max-width: 1000px; /* compact default */
+  height: 60vh;      /* numeric height so first transition animates */
+  margin: 1rem auto;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  transition: height 0.45s cubic-bezier(.4,0,.2,1), max-width 0.45s cubic-bezier(.4,0,.2,1);
+}
+
+.survey-container:hover {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+
+/* Bottom Resize Handle Bar */
+.survey-scale-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.08); /* subtle translucent highlight */
+  border-bottom-left-radius: var(--border-radius);
+  border-bottom-right-radius: var(--border-radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.survey-scale-bar::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 5px;
+  background: #a0a0a0; /* light grey handle */
+  border-radius: 2px;
+}
+
+/* Optional button inside the handle */
+.survey-scale-btn {
+  width: 100%;
+  padding: 0.5rem 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: background 0.2s;
+}
+
+.survey-scale-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===========================
+   Cards
+=========================== */
+.card {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  margin-bottom: 2rem;
+  transition: box-shadow var(--transition-speed);
+}
+
+.card:hover {
+  box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+}
+
+/* ===========================
+   Inputs
+=========================== */
+input, textarea, select {
+  width: 100%;
+  border-radius: var(--border-radius);
+  border: 1px solid #4b5563;
+  padding: 0.75em 1em;
+  font-size: 1rem;
+  background: #1f2227;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  transition: border var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+  outline: none;
+}
+
+/* ===========================
+   Buttons
+=========================== */
+button {
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  padding: 0.5em 1em;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background var(--transition-speed), transform 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+button:hover {
+  background: #4f46e5;
+  transform: translateY(-2px);
+}
+
+/* ===========================
+   Dashboard Link Tooltip
+=========================== */
+.dashboard-link-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.dashboard-link {
+  position: relative;
+  z-index: 2;
+}
+
+.dashboard-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -1.8em;
+  background: none;
+  color: inherit;
+  padding: 0.1em 0.5em;
+  border-radius: 3px;
+  font-size: 0.95em;
+  white-space: nowrap;
+  box-shadow: none;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.dashboard-link-wrapper:hover .dashboard-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* ===========================
+   Notice / Banner
+=========================== */
+.notice {
+  background: rgba(99,102,241,0.12);
+  border: 1px solid rgba(99,102,241,0.35);
+  color: var(--primary-color);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.notice a { color: var(--accent-color); }
+.notice .close-btn {
+  background: transparent;
+  border: none;
+  color: var(--secondary-color);
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+}
+
+/* ===========================
+   SurveyJS Component Isolation
+=========================== */
+
+/* Reset SurveyJS components to use neutral backgrounds instead of theme colors */
+.sv-root,
+.sv-body,
+.sv-header,
+.sv-page,
+.sv-row,
+.sv-question,
+.sv-question__content,
+.sv-question__header,
+.sv-question__title,
+.sv-panel,
+.sv-panel__content,
+.sv-panel__header,
+.sv-panel__title,
+.sd-root,
+.sd-container-modern,
+.sd-page,
+.sd-body__page,
+.sd-page__empty-header,
+.sd-row,
+.sd-clearfix,
+.sd-page__row,
+.sd-element,
+.sd-question,
+.sd-row__question,
+.sd-question__header,
+.sd-element__header,
+.sd-question__content,
+.svc-creator,
+.svc-creator__area,
+.svc-tab-designer,
+.svc-tabbed-menu-wrapper,
+.svc-tab-test,
+.svc-test-tab,
+.svd-simulator-wrapper,
+.svd-simulator,
+.svc-creator .svc-tab-test,
+.svc-creator .svc-test-tab {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+/* Ensure SurveyJS input elements have proper contrast */
+.sv-string-editor,
+.sv-text,
+.sv-dropdown-base,
+.sv-selectbase,
+.sv-ranking-item,
+.sv-matrix-cell,
+.svc-string-editor,
+.svc-text-view {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border-color: #d1d5db !important;
+}
+
+/* Fix SurveyJS buttons to maintain their own styling */
+.sv-btn,
+.svc-btn,
+.sv-action-bar-item,
+.sv-complete-btn {
+  background: #ffffff !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.sv-btn:hover,
+.svc-btn:hover,
+.sv-action-bar-item:hover {
+  background: #f5f5f5 !important;
+}
+
+/* SurveyJS Creator specific overrides */
+.svc-creator .svc-creator__area .svc-tab-designer {
+  background: #ffffff !important;
+}
+
+.svc-toolbox {
+  background: #f9fafb !important;
+  border-color: #e5e7eb !important;
+}
+
+.svc-toolbox__item {
+  background: #ffffff !important;
+  color: #374151 !important;
+  border-color: #d1d5db !important;
+}
+
+.svc-toolbox__item:hover {
+  background: #f3f4f6 !important;
+}
+
+/* Property panel overrides */
+.svc-property-panel,
+.svc-property-panel__header,
+.svc-property-grid,
+.svc-property-grid__item {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+}
+
+/* Survey preview/test overrides - comprehensive targeting */
+.svd-simulator-wrapper,
+.svd-simulator,
+.svc-test-tab,
+.svc-tab-test,
+.svc-creator .svc-creator__area .svc-tab-test,
+.svc-creator .svc-tab-test .sv-root,
+.svc-creator .svc-tab-test .sv-body,
+.svc-creator .svc-tab-test .sv-page,
+.svc-creator .svc-tab-test .sv-row,
+.svc-creator .svc-tab-test .sv-question,
+.svc-creator .svc-tab-test .sv-panel,
+.svc-creator .svc-tab-test div,
+.svc-creator .svc-tab-test form,
+.svc-test-tab .sv-root,
+.svc-test-tab .sv-body,
+.svc-test-tab .sv-page,
+.svc-test-tab .sv-row,
+.svc-test-tab .sv-question,
+.svc-test-tab .sv-panel,
+.svc-test-tab div,
+.svc-test-tab form {
+  background: #ffffff !important;
+}
+
+/* RunSurvey page - minimal overrides, let SurveyJS handle its own styling */
+.run-survey-page {
+  background: var(--background) !important;
+}
+
+/* Ensure survey container and all its children have white background */
+.run-survey-page .survey-runner-section {
+  background: #ffffff !important;
+  padding: 1.5rem !important;
+}
+
+.run-survey-page .survey-runner-section,
+.run-survey-page .survey-runner-section div,
+.run-survey-page .survey-runner-section form,
+.run-survey-page .survey-runner-section fieldset,
+.run-survey-page .survey-runner-section .sv-root,
+.run-survey-page .survey-runner-section .sv-body,
+.run-survey-page .survey-runner-section .sv-page,
+.run-survey-page .survey-runner-section .sv-row,
+.run-survey-page .survey-runner-section .sv-question,
+.run-survey-page .survey-runner-section .sv-panel {
+  background: #ffffff !important;
+}
+
+/* Remove focus outlines and fix button pressed states */
+.run-survey-page .survey-runner-section *:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Fix gray color when buttons are pressed/active */
+.run-survey-page .survey-runner-section button:active,
+.run-survey-page .survey-runner-section input:active,
+.run-survey-page .survey-runner-section *:active {
+  background: #ffffff !important;
+}
+
+/* Specifically target rating buttons when pressed */
+.run-survey-page .survey-runner-section [class*="rating"] *:active,
+.run-survey-page .survey-runner-section [class*="sv-rating"] *:active {
+  background: #ffffff !important;
+}
+
+/* ===========================
+   Responsive adjustments
+=========================== */
+@media (max-width: 768px) {
+  .survey-container {
+  padding: 0.75rem;
+  }
+
+  .navbar {
+    flex-direction: column;
+  gap: 0.5rem;
+  }
+
+  .navbar .nav-links {
+    flex-direction: column;
+  gap: 0.5rem;
+  }
+}
