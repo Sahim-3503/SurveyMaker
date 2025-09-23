@@ -24,7 +24,7 @@ function App() {
       <div className="app-bg">
         <header className="app-header">
           <nav className="navbar">
-            <span className="logo">SurveyMaker</span>
+            <Link to="/" className="logo">SurveyMaker</Link>
             <div className="nav-links">
               <Link to="/">Home</Link>
               <Link to="/surveybuilder">SurveyBuilder</Link>

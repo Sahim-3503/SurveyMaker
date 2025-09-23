@@ -9,19 +9,21 @@
 
 /* Global styles and theme */
 :root {
-  --primary-color: #007bff;
-  --secondary-color: #6c757d;
-  --success-color: #28a745;
-  --danger-color: #dc3545;
-  --warning-color: #ffc107;
-  --info-color: #17a2b8;
-  --light-color: #f8f9fa;
-  --dark-color: #343a40;
-  --background-color: #494b52;
-  --card-bg: #ffffff;
-  --border-radius: 8px;
-  --box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  --border-light: #e0e0e0;
+  --primary-color: #47ff7b;       /* Light green text for dark theme */
+  --secondary-color: #bef8cd;     /* Light green for subtext */
+  --accent-color: #63f195;        /* Bright green accent */
+  --background: rgb(73, 75, 82);          /* Dark grey background */
+  --card-bg: #2c2f36;              /* Dark card background */
+  --card-bg-light: #929292;        /* Light card background replaced for dark theme */
+  --card-bg-gradient: linear-gradient(135deg, #2c2f36, #1f2227); /* Dark gradient */
+  --border-radius: 12px;
+  --box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  --font-family: 'Inter', 'Avenir', 'Helvetica', 'Arial', sans-serif;
+  --transition-speed: 0.3s;
+  --container-max: 1100px;
+  /* Legacy compatibility */
+  --background-color: rgb(73, 75, 82);
+  --border-light: #444;
 }
 
 /* Mobile viewport fix */
