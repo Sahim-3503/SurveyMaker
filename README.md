@@ -33,7 +33,41 @@ A full-stack survey creation, distribution, and analytics platform built with Re
 - **Vite** - Production build
 - **Supabase CLI** - Database migrations
 
-## 📋 Prerequisites
+## � For Employers & Code Reviewers
+
+### 🎥 **Live Demo**
+- **Live Platform**: [Coming Soon - Deployment Link]
+- **Demo Features**: Create surveys, collect responses, view analytics
+- **Test Data**: Platform includes sample surveys and responses
+
+### 🔍 **Database Architecture Review**
+- **Schema**: Complete SQL schema in `supabase-schema.sql`
+- **Migrations**: All database changes tracked in `supabase/migrations/`
+- **RLS Policies**: Row Level Security implementation documented
+- **Query Examples**: See `src/supabaseClient.js` for all database interactions
+
+### 📊 **Technical Highlights**
+- **Scalable Architecture**: Supabase backend handles thousands of responses
+- **Real-time Capabilities**: Built-in WebSocket support for live analytics
+- **Security First**: RLS policies ensure data isolation
+- **Production Ready**: Complete error handling and validation
+
+### 🧪 **Quick Local Setup for Review**
+```bash
+# 1. Clone and install
+git clone https://github.com/Sahim-3503/SurveyMaker.git
+cd SurveyMaker && npm install
+
+# 2. Set up environment (contact for demo credentials)
+cp .env.example .env
+# Add Supabase URL and key
+
+# 3. Run locally
+npm run dev
+# Visit http://localhost:5173
+```
+
+## �📋 Prerequisites
 
 - Node.js 16+ and npm
 - Supabase account
