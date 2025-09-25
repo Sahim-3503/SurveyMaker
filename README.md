@@ -44,7 +44,7 @@ A full-stack survey creation, distribution, and analytics platform built with Re
 - **Schema**: Complete SQL schema in `supabase-schema.sql`
 - **Migrations**: All database changes tracked in `supabase/migrations/`
 - **RLS Policies**: Row Level Security implementation documented
-- **Query Examples**: See `src/supabaseClient.js` for all database interactions
+- **Query Examples**: See `src/supabaseClient.js` for all database interactions.
 
 ### 📊 **Technical Highlights**
 - **Scalable Architecture**: Supabase backend handles thousands of responses
