@@ -1,14 +1,23 @@
-# SurveyJS + Supabase Survey Platform
+# SurveyMaker - Enterprise Survey Platform
 
-A full-stack survey creation, distribution, and analytics platform built with React, SurveyJS, and Supabase.
+A full-stack enterprise survey creation, distribution, and analytics platform built with React, SurveyJS, and Supabase.
 
 ## 🚀 Features
 
+### Core Features
 - **Survey Builder**: Intuitive drag-and-drop survey creation using SurveyJS Creator
-- **Survey Distribution**: Generate shareable links for survey distribution
+- **Survey Distribution**: Generate shareable links for anonymous survey responses
 - **Real-time Analytics**: Interactive charts and visualizations of survey responses
 - **Data Management**: Secure response storage with Supabase backend
 - **Responsive Design**: Mobile-friendly interface with modern UI/UX
+
+### Enterprise Features
+- **Organizations**: Multi-tenant organization management
+- **Role-Based Access Control**: Owner, Admin, Editor, Viewer, and Member roles
+- **Team Collaboration**: Invite team members and manage permissions
+- **Plan Tiers**: Free, Pro, and Enterprise plans with different feature sets
+- **Secure Authentication**: Email/password authentication with Supabase Auth
+- **Isolated Survey Responses**: Anonymous response collection without user context
 
 ## 🛠 Tech Stack
 

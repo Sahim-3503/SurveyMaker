@@ -99,6 +99,7 @@ temp/
 
 # Supabase
 .supabase/
+supabase/.temp/
 
 # Local database files
 *.db

@@ -5,6 +5,7 @@ create extension if not exists pgcrypto;
 create table if not exists public.surveys (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid references auth.users(id) on delete set null,
+  organization_id uuid references public.organizations(id) on delete set null,
   title text not null,
   slug text unique,
   definition jsonb not null,
@@ -136,3 +137,216 @@ create or replace view public.v_survey_results as
   select r.id as response_id, r.survey_id, r.submitted_at, a.question_name, a.value
   from public.survey_responses r
   join public.survey_answers a on a.response_id = r.id;
+
+-- Enterprise Features: Organizations and User Roles
+
+-- 5) organizations: multi-tenant organizations for enterprise features
+create table if not exists public.organizations (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  slug text unique not null,
+  description text,
+  plan_type text not null default 'free' check (plan_type in ('free', 'pro', 'enterprise')),
+  settings jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- updated_at trigger for organizations
+drop trigger if exists trg_organizations_updated_at on public.organizations;
+create trigger trg_organizations_updated_at
+before update on public.organizations
+for each row execute function public.set_updated_at();
+
+-- 6) user_roles: many-to-many relationship between users and organizations with roles
+create table if not exists public.user_roles (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  organization_id uuid not null references public.organizations(id) on delete cascade,
+  role text not null check (role in ('owner', 'admin', 'editor', 'viewer', 'member')),
+  status text not null default 'active' check (status in ('active', 'inactive', 'pending')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique(user_id, organization_id)
+);
+
+-- updated_at trigger for user_roles
+drop trigger if exists trg_user_roles_updated_at on public.user_roles;
+create trigger trg_user_roles_updated_at
+before update on public.user_roles
+for each row execute function public.set_updated_at();
+
+-- 7) organization_invitations: pending invitations to join organizations
+create table if not exists public.organization_invitations (
+  id uuid primary key default gen_random_uuid(),
+  organization_id uuid not null references public.organizations(id) on delete cascade,
+  email text not null,
+  role text not null check (role in ('admin', 'editor', 'viewer', 'member')),
+  invited_by uuid not null references auth.users(id) on delete cascade,
+  status text not null default 'pending' check (status in ('pending', 'accepted', 'declined', 'expired')),
+  expires_at timestamptz not null default (now() + interval '7 days'),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique(organization_id, email)
+);
+
+-- updated_at trigger for organization_invitations
+drop trigger if exists trg_organization_invitations_updated_at on public.organization_invitations;
+create trigger trg_organization_invitations_updated_at
+before update on public.organization_invitations
+for each row execute function public.set_updated_at();
+
+-- 8) user_profiles: extended user profile information
+create table if not exists public.user_profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  username text unique,
+  full_name text,
+  avatar_url text,
+  subscription_tier text not null default 'free' check (subscription_tier in ('free', 'pro', 'enterprise')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- updated_at trigger for user_profiles
+drop trigger if exists trg_user_profiles_updated_at on public.user_profiles;
+create trigger trg_user_profiles_updated_at
+before update on public.user_profiles
+for each row execute function public.set_updated_at();
+
+-- Enterprise RLS Policies
+
+-- Organizations: Members can read, admins can write
+drop policy if exists organizations_member_read on public.organizations;
+create policy organizations_member_read on public.organizations
+  for select using (
+    exists (
+      select 1 from public.user_roles ur 
+      where ur.organization_id = id 
+      and ur.user_id = auth.uid() 
+      and ur.status = 'active'
+    )
+  );
+
+drop policy if exists organizations_admin_write on public.organizations;
+create policy organizations_admin_write on public.organizations
+  for update using (
+    exists (
+      select 1 from public.user_roles ur 
+      where ur.organization_id = id 
+      and ur.user_id = auth.uid() 
+      and ur.role in ('owner', 'admin')
+      and ur.status = 'active'
+    )
+  );
+
+-- Allow users to create new organizations
+drop policy if exists organizations_create_new on public.organizations;
+create policy organizations_create_new on public.organizations
+  for insert with check (auth.uid() is not null);
+
+-- User Roles: Users can read their own roles, admins can manage roles
+drop policy if exists user_roles_member_read on public.user_roles;
+create policy user_roles_member_read on public.user_roles
+  for select using (
+    user_id = auth.uid() or
+    exists (
+      select 1 from public.user_roles ur 
+      where ur.organization_id = organization_id 
+      and ur.user_id = auth.uid() 
+      and ur.role in ('owner', 'admin')
+      and ur.status = 'active'
+    )
+  );
+
+drop policy if exists user_roles_admin_manage on public.user_roles;
+create policy user_roles_admin_manage on public.user_roles
+  for all using (
+    exists (
+      select 1 from public.user_roles ur 
+      where ur.organization_id = organization_id 
+      and ur.user_id = auth.uid() 
+      and ur.role in ('owner', 'admin')
+      and ur.status = 'active'
+    )
+  )
+  with check (
+    exists (
+      select 1 from public.user_roles ur 
+      where ur.organization_id = organization_id 
+      and ur.user_id = auth.uid() 
+      and ur.role in ('owner', 'admin')
+      and ur.status = 'active'
+    )
+  );
+
+-- User Profiles: Users can manage their own profiles, org members can read others
+drop policy if exists profiles_users_crud on public.user_profiles;
+create policy profiles_users_crud on public.user_profiles
+  for all using (auth.uid() = id)
+  with check (auth.uid() = id);
+
+drop policy if exists profiles_org_members_read on public.user_profiles;
+create policy profiles_org_members_read on public.user_profiles
+  for select using (
+    exists (
+      select 1 from public.user_roles ur1
+      join public.user_roles ur2 on ur1.organization_id = ur2.organization_id
+      where ur1.user_id = auth.uid() 
+      and ur2.user_id = public.user_profiles.id
+      and ur1.status = 'active'
+      and ur2.status = 'active'
+    )
+  );
+
+-- Update existing survey policies for organization support
+drop policy if exists surveys_org_member_read on public.surveys;
+create policy surveys_org_member_read on public.surveys
+  for select using (
+    organization_id is not null and exists (
+      select 1 from public.user_roles ur 
+      where ur.organization_id = surveys.organization_id 
+      and ur.user_id = auth.uid() 
+      and ur.status = 'active'
+    )
+  );
+
+drop policy if exists surveys_org_member_write on public.surveys;  
+create policy surveys_org_member_write on public.surveys
+  for all using (
+    organization_id is not null and exists (
+      select 1 from public.user_roles ur 
+      where ur.organization_id = surveys.organization_id 
+      and ur.user_id = auth.uid() 
+      and ur.role in ('owner', 'admin', 'editor')
+      and ur.status = 'active'
+    )
+  )
+  with check (
+    organization_id is not null and exists (
+      select 1 from public.user_roles ur 
+      where ur.organization_id = surveys.organization_id 
+      and ur.user_id = auth.uid() 
+      and ur.role in ('owner', 'admin', 'editor')
+      and ur.status = 'active'
+    )
+  );
+
+-- Function to automatically create user profile on signup
+create or replace function public.handle_new_user()
+returns trigger as $$
+begin
+  insert into public.user_profiles (id, username, full_name)
+  values (
+    new.id,
+    new.raw_user_meta_data ->> 'username',
+    new.raw_user_meta_data ->> 'full_name'
+  );
+  return new;
+end;
+$$ language plpgsql security definer;
+
+-- Trigger for new user profile creation
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute procedure public.handle_new_user();

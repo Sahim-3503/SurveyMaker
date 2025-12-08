@@ -1,0 +1,311 @@
+/* Pricing Page - Modern Design */
+.pricing-page {
+  padding: 1.5rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: calc(100vh - 60px);
+  animation: fadeIn 0.15s ease-out;
+}
+
+.pricing-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 0.15s ease-out;
+}
+
+.pricing-header h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--purple-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 0.75rem 0;
+  letter-spacing: -0.025em;
+}
+
+.pricing-header p {
+  color: var(--secondary-color);
+  font-size: 1rem;
+  margin: 0;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+/* Pricing Cards Grid */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 0.5rem;
+}
+
+.pricing-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(106, 128, 232, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  position: relative;
+  animation: bounceIn 0.8s ease-out;
+  opacity: 0;
+  animation-fill-mode: forwards;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-card:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.pricing-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.pricing-card:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+.pricing-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-color), var(--purple-accent));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pricing-card:hover::before {
+  opacity: 1;
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(106, 128, 232, 0.4);
+  box-shadow: 0 12px 40px rgba(106, 128, 232, 0.2);
+}
+
+/* Popular Badge */
+.pricing-card.popular {
+  border: 2px solid var(--accent-color);
+  background: rgba(106, 128, 232, 0.05);
+}
+
+.pricing-card.popular::before {
+  opacity: 1;
+  height: 4px;
+}
+
+.popular-badge {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: linear-gradient(135deg, var(--accent-color), var(--purple-accent));
+  color: white;
+  padding: 0.35rem 0.8rem;
+  border-radius: 16px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Card Header */
+.pricing-card-header {
+  margin-bottom: 1.5rem;
+}
+
+.pricing-tier {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 0 0 0.4rem 0;
+  letter-spacing: -0.01em;
+}
+
+.pricing-description {
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Price */
+.pricing-price {
+  margin-bottom: 1.5rem;
+}
+
+.price-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.currency {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.amount {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--purple-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.period {
+  font-size: 1rem;
+  color: var(--secondary-color);
+  font-weight: 500;
+}
+
+.price-subtitle {
+  color: var(--secondary-color);
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+/* Features List */
+.pricing-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+  flex-grow: 1;
+}
+
+.pricing-features li {
+  padding: 0.6rem 0;
+  color: var(--primary-color);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.4;
+}
+
+.pricing-features li::before {
+  content: "✓";
+  color: var(--accent-color);
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.pricing-features li.disabled {
+  color: #9ca3af;
+  opacity: 0.6;
+}
+
+.pricing-features li.disabled::before {
+  content: "×";
+  color: #9ca3af;
+}
+
+/* CTA Button */
+.pricing-cta {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  letter-spacing: -0.01em;
+}
+
+.pricing-cta.primary {
+  background: linear-gradient(135deg, var(--accent-color), var(--purple-accent));
+  color: white;
+}
+
+.pricing-cta.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(106, 128, 232, 0.4);
+}
+
+.pricing-cta.secondary {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(106, 128, 232, 0.3);
+  color: var(--primary-color);
+  backdrop-filter: blur(10px);
+}
+
+.pricing-cta.secondary:hover {
+  border-color: var(--accent-color);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 16px rgba(106, 128, 232, 0.2);
+}
+
+.pricing-cta.current {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #16a34a;
+  cursor: default;
+}
+
+.pricing-cta.current:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.pricing-cta:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.pricing-cta:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Enterprise Card Special Styling */
+.pricing-card.enterprise {
+  background: linear-gradient(135deg, rgba(106, 128, 232, 0.08), rgba(117, 78, 167, 0.06));
+  border: 1px solid rgba(117, 78, 167, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+  }
+
+  .pricing-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .amount {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .pricing-page {
+    padding: 1.5rem 1rem;
+  }
+
+  .pricing-header h1 {
+    font-size: 2rem;
+  }
+
+  .pricing-card {
+    padding: 2rem 1.5rem;
+  }
+}

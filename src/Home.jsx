@@ -1,42 +1,49 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "./AuthContext";
 import "./App.css";
 import "./Home.css";
 
 function Home() {
-  return (
-    <div className="home-page">
-      <section className="home-hero card">
-        <h1>Design. Share. Understand.</h1>
-        <p className="sub">
-          Build beautiful surveys in minutes, share a simple link, and turn responses into clear insights.
-        </p>
-        <div className="cta-row">
-          <Link to="/surveybuilder" className="btn btn-primary">Start building</Link>
-          <Link to="/dashboard" className="btn btn-ghost" title="Check responses to surveys">View dashboard</Link>
-        </div>
-      </section>
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  // Only render marketing page for unauthenticated users
+  useEffect(() => {
+    if (user) {
+      navigate("/dashboard", { replace: true });
+    }
+  }, [user, navigate]);
 
-      <section className="home-features card">
-        <h2 className="section-title">Why SurveyMaker</h2>
-        <div className="features-grid">
-          <div className="feature-item">
-            <div className="icon">🧩</div>
-            <div className="title">Powerful builder</div>
-            <div className="desc">Drag-and-drop questions, logic, and themes—no code needed.</div>
+  if (user) {
+    // Optionally show a spinner here if you want
+    return null;
+  }
+
+  return (
+    <div className="home-page-wrapper">
+      <div className="home-page centered">
+        {/* Marketing Landing Page */}
+        <section className="hero-section">
+          <div className="hero-content">
+            <h1 className="hero-title">
+              Create Professional Surveys in Minutes
+            </h1>
+            <p className="hero-subtitle">
+              Powerful survey platform designed for businesses to collect insights, 
+              analyze data, and make informed decisions quickly.
+            </p>
+            
+            <div className="hero-actions">
+              <Link to="/login" className="btn btn-primary btn-large">
+                Get Started Free
+              </Link>
+              <Link to="/pricing" className="btn btn-ghost btn-large">
+                View Pricing
+              </Link>
+            </div>
           </div>
-          <div className="feature-item">
-            <div className="icon">🔗</div>
-            <div className="title">Shareable links</div>
-            <div className="desc">Publish instantly and collect responses anywhere.</div>
-          </div>
-          <div className="feature-item">
-            <div className="icon">📊</div>
-            <div className="title">Visual insights</div>
-            <div className="desc">See results with clean charts and simple summaries.</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }
