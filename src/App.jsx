@@ -103,15 +103,13 @@ function OrganizationSelector() {
 function Navigation() {
   const {user, profile, currentOrg, hasPermission, signOut} = useAuth()
   const location = useLocation()
-  
+
   // Minimal navigation for survey response pages
-  if (location.pathname.startsWith('/run/')) {
+  if (location.pathname.startsWith("/run/")) {
     return (
       <nav className="navbar">
         <span className="logo">SurveyMaker</span>
-        <div className="nav-links">
-          {/* Minimal navigation - no user info shown */}
-        </div>
+        <div className="nav-links">{/* Minimal navigation - no user info shown */}</div>
       </nav>
     )
   }
