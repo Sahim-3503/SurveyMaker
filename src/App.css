@@ -21,17 +21,6 @@
   }
 }
 
-@keyframes bounceIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 @keyframes slideInRight {
   from {
     opacity: 0;
@@ -65,19 +54,23 @@
 
 /* Global styles and theme */
 :root {
-  --primary-color: #2d3748;
-  --secondary-color: #718096;
+  --primary-color: #252c37f5;
+  --secondary-color: #222935c2;
   --accent-color: #6a80e8;
   --accent-hover: #5a70d8;
   --purple-accent: #754ea7;
-  --background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  --background: linear-gradient(120deg, #fff9d7 0%, #e8e0e8 100%);
+  /* Landing-specific subtle backgrounds (off-white → light gray / soft blue tint) */
+  --landing-background: linear-gradient(180deg, #fbfcfe 0%, #badcff6d 100%);
+  --landing-background-alt: #f7fafc; /* fallback solid tone */
   --card-bg: rgba(255, 255, 255, 0.9);
   --card-bg-light: rgba(255, 255, 255, 0.7);
   --card-bg-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
   --border-color: rgba(106, 128, 232, 0.2);
   --border-radius: 16px;
   --box-shadow: 0 8px 32px rgba(106, 128, 232, 0.1);
-  --font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "Roboto", sans-serif;
+  --font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "Roboto",
+    sans-serif;
   --transition-speed: 0.3s;
   --container-max: 1200px;
   /* Legacy compatibility */
@@ -100,9 +93,9 @@ body {
 
 body {
   margin: 0;
-  font-family: var(--font-family);
-  font-size: 14px;
-  font-weight: 400;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  font-weight: 800;
   background: var(--background);
   background-attachment: fixed;
   color: var(--primary-color);
@@ -111,17 +104,17 @@ body {
   letter-spacing: -0.01em;
 }
 
-h1,
 h2,
 h3 {
   color: var(--primary-color);
   margin-bottom: 0.4em;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 /* Headings scale (compact) */
 h1 {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 1.5rem;
   line-height: 1.2;
 }
@@ -222,24 +215,24 @@ h3 {
 =========================== */
 .navbar {
   width: 100%;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: #fffdf900;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0.75rem 1.5rem;
-  border-bottom: 1px solid var(--border-color);
+  /* border-bottom: 1px solid var(--border-color); */
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 2px 20px rgba(106, 128, 232, 0.08);
+  /* box-shadow: 0 2px 20px rgba(19, 23, 44, 0.667); */
   animation: fadeInUp 0.15s ease-out;
 }
 
 .navbar .logo {
   font-weight: 800;
-  font-size: 1.25rem;
+  font-size: 1.55rem;
   color: var(--primary-color);
   text-decoration: none;
   background: linear-gradient(135deg, var(--accent-color), var(--purple-accent));

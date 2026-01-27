@@ -1,51 +1,49 @@
-import React, { useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "./AuthContext";
-import "./App.css";
-import "./Home.css";
+import React, {useEffect} from "react"
+import {Link, useNavigate} from "react-router-dom"
+import {useAuth} from "./AuthContext"
+import "./Home.css"
 
 function Home() {
-  const { user } = useAuth();
-  const navigate = useNavigate();
-  // Only render marketing page for unauthenticated users
+  const {user} = useAuth()
+  const navigate = useNavigate()
+
   useEffect(() => {
     if (user) {
-      navigate("/dashboard", { replace: true });
+      navigate("/dashboard", {replace: true})
     }
-  }, [user, navigate]);
+  }, [user, navigate])
 
-  if (user) {
-    // Optionally show a spinner here if you want
-    return null;
-  }
+  if (user) return null
 
   return (
     <div className="home-page-wrapper">
-      <div className="home-page centered">
-        {/* Marketing Landing Page */}
-        <section className="hero-section">
-          <div className="hero-content">
-            <h1 className="hero-title">
-              Create Professional Surveys in Minutes
-            </h1>
-            <p className="hero-subtitle">
-              Powerful survey platform designed for businesses to collect insights, 
-              analyze data, and make informed decisions quickly.
-            </p>
-            
-            <div className="hero-actions">
-              <Link to="/login" className="btn btn-primary btn-large">
-                Get Started Free
-              </Link>
-              <Link to="/pricing" className="btn btn-ghost btn-large">
-                View Pricing
-              </Link>
-            </div>
+      <section className="hero-section">
+        <div className="hero-content">
+          <h1 className="hero-title">
+            Surveys that turn
+            <br />
+            responses into decisions.
+          </h1>
+
+          <p className="hero-subtitle">
+            SurveyTip helps teams create surveys, deploy them across SMS, email, WhatsApp, and social
+            platforms, and understand results through clear analytics and AI-generated insights.
+          </p>
+
+          <div className="hero-actions">
+            <Link to="/login" className="btn btn-primary">
+              Get Started
+            </Link>
+            <Link to="/pricing" className="btn btn-ghost">
+              View Pricing
+            </Link>
           </div>
-        </section>
-      </div>
+
+          <p className="hero-footnote">AI-powered insights • Multi-channel deployment • Built for teams</p>
+        </div>
+      </section>
     </div>
-  );
+  )
 }
 
-export default Home;
+export default Home

@@ -108,7 +108,7 @@ function Navigation() {
   if (location.pathname.startsWith("/run/")) {
     return (
       <nav className="navbar">
-        <span className="logo">SurveyMaker</span>
+        <span className="logo">SurveyTip</span>
         <div className="nav-links">{/* Minimal navigation - no user info shown */}</div>
       </nav>
     )
@@ -116,7 +116,7 @@ function Navigation() {
 
   return (
     <nav className="navbar">
-      <span className="logo">SurveyMaker</span>
+      <span className="logo">SurveyTip</span>
       <div className="nav-links">
         {user ? (
           // Logged in users - professional B2B navigation
