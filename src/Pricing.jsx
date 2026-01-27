@@ -214,7 +214,7 @@ function Pricing() {
 
             {currentPlan === tier.id ? (
               <button className="pricing-cta current" onClick={() => navigate("/dashboard")}>
-                ✓ Go to Dashboard
+                Go to Dashboard
               </button>
             ) : (
               <button

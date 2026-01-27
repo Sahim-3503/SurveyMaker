@@ -101,6 +101,12 @@ temp/
 .supabase/
 supabase/.temp/
 
+# Scripts with credentials
+scripts/
+
+# Redundant schema files
+supabase-schema.sql
+
 # Local database files
 *.db
 *.sqlite

@@ -2,7 +2,7 @@
 
 .login-page-wrapper {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12,19 +12,19 @@
 }
 
 .login-page-wrapper::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: url('/images/home_background.png') center/cover;
-  opacity: 0.1;
+  background: url("/images/home_background.png") center/cover;
+  opacity: 0.4;
   z-index: 0;
 }
 
 .login-container {
-  background: rgba(255, 255, 255, 0.95);
+  background: linear-gradient(180deg, #fff9d7 0%, #e8e0e8 100%);
   backdrop-filter: blur(20px);
   border-radius: 16px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
@@ -163,7 +163,7 @@
 
 .divider::before,
 .divider::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 50%;
   width: 40%;
@@ -240,17 +240,17 @@
   .login-page-wrapper {
     padding: 1rem;
   }
-  
+
   .login-container {
     padding: 1.5rem;
     max-width: none;
     margin: 0;
   }
-  
+
   .login-header {
     margin-bottom: 1.5rem;
   }
-  
+
   .logo-text {
     font-size: 1.25rem;
   }

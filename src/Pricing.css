@@ -16,7 +16,7 @@
 .pricing-header h1 {
   font-size: 2.25rem;
   font-weight: 800;
-  background: linear-gradient(135deg, var(--accent-color) 0%, var(--purple-accent) 100%);
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--purple-accent) 70%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -51,7 +51,7 @@
   transition: all 0.3s ease;
   position: relative;
   animation: bounceIn 0.8s ease-out;
-  opacity: 0;
+  opacity: 1;
   animation-fill-mode: forwards;
   overflow: hidden;
   display: flex;
@@ -85,20 +85,20 @@
 }
 
 .pricing-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(106, 128, 232, 0.4);
+  transform: translateY(-10px);
+  border-color: rgb(255, 255, 255);
   box-shadow: 0 12px 40px rgba(106, 128, 232, 0.2);
 }
 
 /* Popular Badge */
 .pricing-card.popular {
-  border: 2px solid var(--accent-color);
-  background: rgba(106, 128, 232, 0.05);
+  border: 2px solid rgb(227, 205, 237);
+  background: rgba(255, 255, 255, 0.5);
 }
 
 .pricing-card.popular::before {
-  opacity: 1;
-  height: 4px;
+  opacity: 100;
+  height: 2px;
 }
 
 .popular-badge {
@@ -121,7 +121,7 @@
 }
 
 .pricing-tier {
-  font-size: 1.3rem;
+  font-size: 2rem;
   font-weight: 700;
   color: var(--primary-color);
   margin: 0 0 0.4rem 0;
@@ -200,13 +200,12 @@
 }
 
 .pricing-features li.disabled {
-  color: #9ca3af;
-  opacity: 0.6;
+  color: gray;
 }
 
 .pricing-features li.disabled::before {
   content: "×";
-  color: #9ca3af;
+  color: gray;
 }
 
 /* CTA Button */
@@ -252,10 +251,10 @@
 }
 
 .pricing-cta.current {
-  background: rgba(34, 197, 94, 0.1);
-  border: 1px solid rgba(34, 197, 94, 0.3);
-  color: #16a34a;
-  cursor: default;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(106, 128, 232, 0.3);
+  color: var(--primary-color);
+  backdrop-filter: blur(10px);
 }
 
 .pricing-cta.current:hover {
